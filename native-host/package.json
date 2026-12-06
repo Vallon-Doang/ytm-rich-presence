@@ -1,0 +1,16 @@
+{
+  "name": "ytm-rich-presence-native-host",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native messaging host for YTM Rich Presence",
+  "main": "host.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node host.js"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1"
+  }
+}
