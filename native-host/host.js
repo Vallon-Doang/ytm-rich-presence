@@ -8,6 +8,7 @@ const { MessageDecoder, encodeMessage } = require('./protocol');
 const { applyDiscordActivity, validateActivityInput } = require('./activity');
 
 const CONFIG_PATH = path.join(os.homedir(), '.config', 'ytm-rich-presence', 'config.json');
+const SHARED_APPLICATION_ID = '1579024887694237861';
 const RPC_RETRY_MS = 5000;
 
 let client = null;
@@ -26,14 +27,17 @@ function send(message) {
 }
 
 function readClientId() {
+  let id = SHARED_APPLICATION_ID;
   try {
     const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
-    const id = String(config.applicationId || '').trim();
-    if (!/^\d{17,22}$/.test(id)) throw new Error('applicationId must be a Discord Application ID made of 17–22 digits');
-    return id;
+    if (config.applicationId) id = String(config.applicationId).trim();
   } catch (error) {
-    throw new Error(`Could not read Discord Application ID from ${CONFIG_PATH}: ${error.message}`);
+    if (error.code !== 'ENOENT') {
+      throw new Error(`Could not read Discord Application ID from ${CONFIG_PATH}: ${error.message}`);
+    }
   }
+  if (!/^\d{17,22}$/.test(id)) throw new Error('Discord Application ID must contain 17–22 digits');
+  return id;
 }
 
 async function updateDiscordActivity() {

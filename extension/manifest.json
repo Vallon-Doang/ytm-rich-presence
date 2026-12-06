@@ -1,11 +1,16 @@
 {
   "manifest_version": 3,
   "name": "YTM Rich Presence",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Show YouTube Music playback in Discord Rich Presence.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
   "browser_specific_settings": {
     "gecko": {
-      "id": "ytm-rich-presence@local.invalid",
+      "id": "{811f2c94-b035-469e-8b96-09fb2d87e004}",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

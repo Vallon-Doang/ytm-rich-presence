@@ -6,7 +6,7 @@ import { stdin as input, stdout as output } from 'node:process';
 
 const rl = readline.createInterface({ input, output });
 try {
-  const applicationId = (await rl.question('Discord Application ID: ')).trim();
+  const applicationId = (await rl.question('Optional personal Discord Application ID override: ')).trim();
   if (!/^\d{17,22}$/.test(applicationId)) {
     throw new Error('Expected a 17–22 digit Discord Application ID (not a bot token).');
   }

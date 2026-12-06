@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const hostName = 'com.ytmrichpresence.native';
 const manifestPath = path.join(os.homedir(), '.mozilla', 'native-messaging-hosts', `${hostName}.json`);
+const installDir = path.join(os.homedir(), '.local', 'share', 'ytm-rich-presence', 'native-host');
 try {
   await fs.unlink(manifestPath);
   console.log(`Removed ${manifestPath}`);
@@ -14,3 +15,5 @@ try {
     throw error;
   }
 }
+await fs.rm(installDir, { recursive: true, force: true });
+console.log(`Removed native helper files from ${installDir}`);
